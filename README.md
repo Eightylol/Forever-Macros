@@ -1543,9 +1543,22 @@ Bane and utility Curse are separate choices; do not automatically alternate them
 
 ## ⚔️ Warrior
 
-**WoW Forever changes:** Stance changes, weapon swaps, Rage, range and GCDs can require additional presses. Use your own equipment names.
+**WoW Forever changes:** **Vanguard allows Charge in Defensive Stance**; it does not remove Charge's out-of-combat requirement. **Thunder Clap works in Battle or Defensive Stance.** Tactical Mastery is learned at level 14 and retains up to 10 Rage when changing stances, with additional retention from Improved Tactical Mastery. See [Blizzard's Warrior changes](https://news.blizzard.com/en-us/article/24301514/world-of-warcraft-forever-class-deep-dives-priest-and-warrior).
 
-Focus: stance preparation, starting melee attacks and tank utility. Use normal buttons for shouts, Bloodrage and Thunder Clap. Stance changes may require another press and can affect your Rage.
+Focus: preserving valid stances, deliberate stance setup and tank utility. Use normal buttons for shouts, Bloodrage and Thunder Clap. Stance setup macros can require another press and can discard Rage above your retention limit. Use your own equipment names.
+
+**Stance reference:** 1 = Battle, 2 = Defensive, 3 = Berserker. Vanguard changes Charge; it does not make every Battle Stance ability usable in Defensive Stance. The remaining stance requirements below are retained intentionally.
+
+| Ability | Usable stance(s) |
+|---|---|
+| Charge | Battle; also Defensive with Vanguard |
+| Overpower, Mocking Blow, Sweeping Strikes, Retaliation | Battle |
+| Disarm, Revenge, Taunt, Shield Block, Shield Wall | Defensive; shield abilities also require a shield |
+| Intercept, Berserker Rage, Whirlwind, Pummel | Berserker |
+| Hamstring, Execute | Battle or Berserker |
+| Rend, Thunder Clap, Shield Bash | Battle or Defensive; Shield Bash also requires a shield |
+
+Reviewed November 30, 2026 against [Forever Warrior ability guidance](https://www.icy-veins.com/wow-forever/arms-warrior-melee-dps-pve-rotation-cooldowns-abilities), [Hamstring](https://www.wowhead.com/forever/spell=1715/hamstring), [Rend](https://www.wowhead.com/forever/spell=772/rend) and the Blizzard changes above. Check your learned spell's tooltip after talent or game updates.
 
 <br>
 
@@ -1632,14 +1645,15 @@ Switches from Battle to Defensive Stance; from any other stance it selects Battl
 
 <br>
 
-### Charge
+### Charge — preserve your chosen stance
 
-Requires the usual combat, range and activation conditions.
+Hostile living mouseover → current enemy. Select Battle Stance first without Vanguard; with Vanguard, stay in Battle or Defensive Stance. This macro deliberately does not force Battle Stance, so it preserves Defensive Stance when your talent allows it. Charge still requires you to be out of combat and at a valid distance; Vanguard is not an in-combat Charge talent.
+
+**Vanguard spellbook fix:** If `/cast Charge` fails in Defensive Stance despite having Vanguard, delete the spell name after the conditions and Shift-click Charge from your spellbook to insert the correct learned entry. Method documents a hidden-rank issue with this talent; refresh the entry after changing talents if needed. [Method's Vanguard macro guidance](https://www.method.gg/wow-forever/class-guides/protection-warrior/interface-addons-and-macros).
 
 ```text
 #showtooltip Charge
-/cast [nostance:1] Battle Stance
-/cast Charge
+/cast [@mouseover,harm,nodead][harm,nodead] Charge
 ```
 
 <br>
@@ -1754,11 +1768,11 @@ Prepares the required stance, then attempts the ability. Press again after the s
 
 ### Hamstring
 
-Leave Defensive Stance for Berserker Stance when needed, then slow your current enemy.
+Usable in Battle or Berserker Stance. Preserve either valid stance; from Defensive, switch to Battle before slowing your current enemy. This also works before you learn Berserker Stance. Another press may be needed after switching.
 
 ```text
 #showtooltip Hamstring
-/cast [stance:2] Berserker Stance
+/cast [stance:2] Battle Stance
 /cast [harm,nodead] Hamstring
 ```
 
@@ -1766,11 +1780,11 @@ Leave Defensive Stance for Berserker Stance when needed, then slow your current 
 
 ### Execute
 
-Leave Defensive Stance for Berserker Stance when needed. Execute still requires its normal activation conditions.
+Usable in Battle or Berserker Stance. Preserve either valid stance; from Defensive, switch to Battle. This also works before you learn Berserker Stance. Execute still requires its normal target-health and Rage conditions; another press may be needed after switching.
 
 ```text
 #showtooltip Execute
-/cast [stance:2] Berserker Stance
+/cast [stance:2] Battle Stance
 /cast [harm,nodead] Execute
 ```
 
@@ -1778,7 +1792,7 @@ Leave Defensive Stance for Berserker Stance when needed. Execute still requires 
 
 ### Rend
 
-Switch from Berserker to Battle Stance when needed, then apply Rend.
+Usable in Battle or Defensive Stance. Preserve either valid stance; switch from Berserker to Battle only when needed, then apply Rend.
 
 ```text
 #showtooltip Rend
