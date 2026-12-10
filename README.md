@@ -178,6 +178,17 @@ Taunts a hostile mouseover, then your current enemy, while in Bear Form.
 
 <br>
 
+### Faerie Fire
+
+Targets a hostile living mouseover, then your current enemy. In WoW Forever the same spell works in Cat, Bear and Dire Bear Form. It prevents an affected enemy from entering Stealth or turning invisible. [Blizzard's Druid changes](https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid).
+
+```text
+#showtooltip Faerie Fire
+/cast [@mouseover,harm,nodead][harm,nodead] Faerie Fire
+```
+
+<br>
+
 ### Entangling Roots
 
 Hostile mouseover → hostile focus → current enemy. Your selected target stays unchanged.
@@ -207,6 +218,18 @@ Friendly mouseover → friendly target → self, without changing your selected 
 ```text
 #showtooltip Innervate
 /cast [@mouseover,help,nodead][help,nodead][@player] Innervate
+```
+
+<br>
+
+### Remove Curse / Abolish Poison
+
+**Normal:** Remove Curse. **Shift:** Abolish Poison. Targets a living friendly mouseover, then a living friendly target, then yourself. This Feral setup leaves Bear or Cat Form before casting. Adjust the Cat form number to match your bar.
+
+```text
+#showtooltip
+/cancelform [form:1/3]
+/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Abolish Poison; [@mouseover,help,nodead][help,nodead][@player] Remove Curse
 ```
 
 <br>
@@ -266,6 +289,17 @@ Use in Cat Form with Prowl for the stealth opener. Do not add `/startattack` bef
 
 <br>
 
+### Pounce / Rake — shared action-bar slot
+
+Put this macro in the same slot on your unshifted, Bear and Cat bars. It chooses by your actual form if the visible bar is slow to update. In Cat Form, it uses Pounce from Prowl or Rake otherwise. It uses Maul in Bear and Moonfire when unshifted. Adjust the form numbers to match your bar. [Adapted from Snupy's Feral Druid macros](https://gist.github.com/Snupy1/b7d06ac7e05d09bf466175b29d39ccfe).
+
+```text
+#showtooltip
+/cast [form:3,stealth,harm,nodead] Pounce; [form:3,harm,nodead] Rake; [form:1,harm,nodead] Maul; [noform,harm,nodead] Moonfire
+```
+
+<br>
+
 ### Ravage / Shred
 
 In Cat Form: Ravage while stealthed with Prowl, otherwise Shred. Position requirements still apply.
@@ -320,6 +354,27 @@ Combat selects Rebirth; otherwise Revive. A living or hostile target is not sele
 ```text
 #showtooltip
 /cast [combat,@mouseover,help,dead][combat,help,dead] Rebirth; [@mouseover,help,dead][help,dead] Revive
+```
+
+<br>
+
+### Healing potion / Healthstone — item template
+
+**Normal:** healing potion. **Shift:** Healthstone. The macro keeps your current form. Replace the examples with the exact items in your bags. [Blizzard's shapeshifting changes](https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid).
+
+```text
+#showtooltip
+/use [mod:shift] Major Healthstone; Major Healing Potion
+```
+
+<br>
+
+### Cancel form
+
+Return to caster form with a dedicated button.
+
+```text
+/cancelform
 ```
 
 <br>
