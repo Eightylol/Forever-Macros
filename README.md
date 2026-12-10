@@ -570,13 +570,119 @@ Does not interrupt an existing channel when pressed again.
 
 <br>
 
-### Conjure Food / Water
+### Armor / magic buffs
 
-**Normal:** conjure water. **Shift:** conjure food.
+With no modifier, use the keybind or left-click for Ice Armor and right-click for Mage Armor. **Shift:** Arcane Intellect. **Ctrl:** Dampen Magic. **Alt:** Amplify Magic. Select the intended ally for the targeted buffs. Replace Ice Armor with Frost Armor until you learn it.
 
 ```text
 #showtooltip
-/cast [mod:shift] Conjure Food; Conjure Water
+/cast [mod:alt] Amplify Magic; [mod:ctrl] Dampen Magic; [mod:shift] Arcane Intellect; [btn:2] Mage Armor; Ice Armor
+```
+
+<br>
+
+### Conjure Food / Water
+
+**Normal:** conjure water. **Shift or right-click:** conjure food.
+
+```text
+#showtooltip
+/cast [mod:shift][btn:2] Conjure Food; Conjure Water
+```
+
+<br>
+
+### Eat and drink — conjured item template
+
+Out of combat, use your conjured water and food together when you need both mana and health. Replace both names with the exact items in your bags. Stay seated while eating and drinking.
+
+```text
+#showtooltip Conjured Crystal Water
+/stopmacro [combat]
+/use Conjured Crystal Water
+/use Conjured Cinnamon Roll
+```
+
+<br>
+
+### Conjure Mana Gem
+
+**Normal:** Agate. **Shift:** Jade. **Ctrl:** Citrine. **Alt:** Ruby. Each press selects a single gem. Learn its conjuring spell before using the corresponding key.
+
+```text
+#showtooltip
+/cast [mod:alt] Conjure Mana Ruby; [mod:ctrl] Conjure Mana Citrine; [mod:shift] Conjure Mana Jade; Conjure Mana Agate
+```
+
+<br>
+
+### Use Mana Gem
+
+Uses the strongest mana gem in your bags, starting with Ruby and working down to Agate. The gems share a cooldown.
+
+```text
+#showtooltip
+/use Mana Ruby
+/use Mana Citrine
+/use Mana Jade
+/use Mana Agate
+```
+
+<br>
+
+### Wizard oil / scrolls / elixir — item template
+
+**Normal:** wizard oil. **Shift:** weapon imbue scroll. **Ctrl:** frog familiar. **Alt:** elixir. Left-click or use the keybind to apply a coating to the main hand. Right-click for the off hand. Match the scroll to an eligible weapon, use exact item names, and confirm any replacement dialog manually.
+
+```text
+#showtooltip
+/use [mod:alt] Minor Arcane Elixir; [mod:ctrl] Scroll of Frog Familiar; [mod:shift] Scroll of Imbue Spark; Lesser Wizard Oil
+/stopmacro [mod:alt][mod:ctrl]
+/use [btn:2] 17; 16
+```
+
+<br>
+
+### Teleport — Alliance
+
+**Normal:** Stormwind. **Shift:** Ironforge. **Ctrl:** Darnassus. Requires the corresponding learned spell and a Rune of Teleportation.
+
+```text
+#showtooltip
+/cast [mod:ctrl] Teleport: Darnassus; [mod:shift] Teleport: Ironforge; Teleport: Stormwind
+```
+
+<br>
+
+### Teleport — Horde
+
+**Normal:** Orgrimmar. **Shift:** Thunder Bluff. **Ctrl:** Undercity. Requires the corresponding learned spell and a Rune of Teleportation.
+
+```text
+#showtooltip
+/cast [mod:ctrl] Teleport: Undercity; [mod:shift] Teleport: Thunder Bluff; Teleport: Orgrimmar
+```
+
+<br>
+
+### Portal — Alliance
+
+**Normal:** Stormwind. **Shift:** Ironforge. **Ctrl:** Darnassus. Opens a portal for your group. Requires the corresponding learned spell and a Rune of Portals.
+
+```text
+#showtooltip
+/cast [mod:ctrl] Portal: Darnassus; [mod:shift] Portal: Ironforge; Portal: Stormwind
+```
+
+<br>
+
+### Portal — Horde
+
+**Normal:** Orgrimmar. **Shift:** Thunder Bluff. **Ctrl:** Undercity. Opens a portal for your group. Requires the corresponding learned spell and a Rune of Portals.
+
+```text
+#showtooltip
+/cast [mod:ctrl] Portal: Undercity; [mod:shift] Portal: Thunder Bluff; Portal: Orgrimmar
 ```
 
 <br>
@@ -1117,6 +1223,30 @@ Starts melee auto-attacks even when the ability cannot fire yet. Choose a valid 
 
 <br>
 
+### Backstab — dagger swap template
+
+Equip your main-hand dagger, then attempt Backstab on your current enemy. Replace YOUR DAGGER with the exact item name. A combat weapon swap can require another press. Backstab still requires you to be behind the target.
+
+```text
+#showtooltip Backstab
+/equipslot 16 YOUR DAGGER
+/cast [harm,nodead] Backstab
+```
+
+<br>
+
+### Sinister Strike — weapon swap template
+
+Equip your usual main-hand weapon after a dagger opener, then attempt Sinister Strike. Replace YOUR MAIN-HAND WEAPON with the exact item name. A combat weapon swap can require another press. Use the Riposte alternative below for a dedicated Riposte modifier.
+
+```text
+#showtooltip Sinister Strike
+/equipslot 16 YOUR MAIN-HAND WEAPON
+/cast [harm,nodead] Sinister Strike
+```
+
+<br>
+
 ### Blind
 
 Hostile mouseover → hostile focus → current enemy. Your selected target stays unchanged.
@@ -1153,6 +1283,18 @@ Use an opener separately once stealth is available; no guaranteed automatic esca
 
 <br>
 
+### Stealth / Vanish
+
+Out of combat, enter or preserve Stealth. In combat, stop auto-attacking and attempt Vanish. Use the dedicated Vanish button above when you want Vanish outside combat.
+
+```text
+#showtooltip [combat] Vanish; Stealth
+/stopattack
+/cast [combat] Vanish; [nostealth] Stealth
+```
+
+<br>
+
 ### Kick
 
 Ignores friendly mouseover and focus units when choosing an enemy.
@@ -1177,18 +1319,18 @@ Ignores friendly mouseover and focus units when choosing an enemy.
 
 ### Pick Pocket
 
-Choose a pickpocketable target manually; preserves it rather than clearing it.
+While stealthed, try a hostile living mouseover first, then your current enemy. Your selected target stays unchanged.
 
 ```text
 #showtooltip Pick Pocket
-/cast [stealth,harm,nodead] Pick Pocket
+/cast [stealth,@mouseover,harm,nodead][stealth,harm,nodead] Pick Pocket
 ```
 
 <br>
 
 ### Pick Pocket / stealth opener
 
-Use while stealthed and in range of a pickpocketable enemy. Attempts Pick Pocket before Cheap Shot. Replace **Cheap Shot in both lines** with **Garrote** or **Ambush** to use another opener; its normal weapon and position requirements still apply.
+Use while stealthed and in range of a pickpocketable enemy. Attempts Pick Pocket before Cheap Shot. Replace **Cheap Shot** in the tooltip and cast line with **Garrote**, **Ambush**, or **Backstab** to use another attack. Weapon and position requirements still apply.
 
 ```text
 #showtooltip Cheap Shot
@@ -1200,14 +1342,39 @@ Enable Auto Loot. The macro does not wait for looting to finish, so test it in-g
 
 <br>
 
+### Pick Pocket / Ambush — dagger swap template
+
+While stealthed, equip your main-hand dagger, attempt Pick Pocket, then attempt Ambush. Replace YOUR DAGGER with its exact item name. Ambush still requires you to be behind the target. The same Auto Loot and looting timing notes above apply.
+
+```text
+#showtooltip Ambush
+/equipslot [stealth] 16 YOUR DAGGER
+/cast [stealth,harm,nodead] Pick Pocket
+/cast [stealth,harm,nodead] Ambush
+```
+
+<br>
+
 ### Poison application — item template
 
-Replace YOUR POISON with the exact item and rank in your bags. Normal press main hand; Shift off hand. Confirm any replacement dialog manually.
+Replace each poison with the exact item and rank in your bags. **Normal:** Instant. **Shift:** Crippling. **Ctrl:** Mind-Numbing. **Alt:** Wound. Left-click the action-bar button or use its keybind for the main hand. Right-click for the off hand. Confirm any replacement dialog manually.
 
 ```text
 #showtooltip
-/use YOUR POISON
-/use [mod:shift] 17; 16
+/use [mod:shift] Crippling Poison; [mod:ctrl] Mind-Numbing Poison; [mod:alt] Wound Poison; Instant Poison
+/use [btn:2] 17; 16
+```
+
+<br>
+
+### Sharpening stone / weightstone — item template
+
+**Normal:** sharpening stone. **Shift:** weightstone. Left-click the action-bar button for the main hand or right-click for the off hand. Use exact item names and match the stone to the weapon type. Confirm any replacement dialog manually.
+
+```text
+#showtooltip
+/use [mod:shift] Rough Weightstone; Rough Sharpening Stone
+/use [btn:2] 17; 16
 ```
 
 <br>
@@ -1235,6 +1402,21 @@ Hostile mouseover → hostile focus → current enemy. Your selected target stay
 
 <br>
 
+### Sap — enemy player
+
+Stops melee auto-attacks and enters Stealth if needed while out of combat. Clears your current target and tries to select an enemy player before attempting Sap. Sap still requires an eligible target outside combat.
+
+```text
+#showtooltip Sap
+/stopattack
+/cast [nocombat,nostealth] Stealth
+/cleartarget
+/targetenemyplayer
+/cast [stealth,harm,nodead] Sap
+```
+
+<br>
+
 ### Stealth toggle
 
 Normal press enters/preserves Stealth; Shift leaves it.
@@ -1248,6 +1430,28 @@ Normal press enters/preserves Stealth; Shift leaves it.
 
 <br>
 
+### Riposte
+
+Attempts Riposte on a hostile living mouseover or your current enemy. Requires the Riposte talent and a recent parry.
+
+```text
+#showtooltip Riposte
+/cast [@mouseover,harm,nodead][harm,nodead] Riposte
+```
+
+<br>
+
+### Feint
+
+Reduces threat on a hostile living mouseover or your current enemy. Your selected target stays unchanged.
+
+```text
+#showtooltip Feint
+/cast [@mouseover,harm,nodead][harm,nodead] Feint
+```
+
+<br>
+
 ### Mouseover Gouge
 
 Control a hostile mouseover, otherwise your current enemy. Facing and range requirements still apply.
@@ -1255,6 +1459,19 @@ Control a hostile mouseover, otherwise your current enemy. Facing and range requ
 ```text
 #showtooltip Gouge
 /cast [@mouseover,harm,nodead][harm,nodead] Gouge
+```
+
+<br>
+
+### Gouge / Blind into bandage — item template
+
+**Normal:** Gouge your current enemy. **Shift:** Blind your current enemy. Both stop auto-attacks. Once the control lands, release Shift and hold Ctrl to bandage yourself. Replace Heavy Wool Bandage with the exact item name in your bags. Incoming damage can interrupt the bandage.
+
+```text
+#showtooltip [mod:ctrl] Heavy Wool Bandage; [mod:shift] Blind; Gouge
+/stopattack [nomod:ctrl]
+/cast [mod:shift,nomod:ctrl,harm,nodead] Blind; [nomod:ctrl,harm,nodead] Gouge
+/use [mod:ctrl,@player] Heavy Wool Bandage
 ```
 
 ---
@@ -1954,6 +2171,30 @@ Requires the corresponding weapon skill, an equipped ranged weapon and ammunitio
 
 <br>
 
+### Auto-attack — acquire an enemy
+
+Clears a dead or friendly target, selects a nearby enemy if needed, and starts melee auto-attacks. While stealthed, all three commands are skipped to preserve your opener.
+
+```text
+#showtooltip 16
+/cleartarget [nostealth,dead][nostealth,help]
+/targetenemy [nostealth,noexists]
+/startattack [nostealth,harm,nodead]
+```
+
+<br>
+
+### Engineering grenade — cursor placement
+
+Aim at the ground under your cursor and press to use the grenade there. Replace Iron Grenade in both lines with the exact item name in your bags. The item's cast time and range still apply. Test cursor placement with your chosen item.
+
+```text
+#showtooltip Iron Grenade
+/use [@cursor] Iron Grenade
+```
+
+<br>
+
 ### Set / clear focus
 
 Normal press sets mouseover or target; Shift only clears.
@@ -2058,6 +2299,28 @@ Replace YOUR BANDAGE with one you can use. **Shift** forces self; otherwise mous
 ```text
 #showtooltip
 /use [mod:shift,@player][@mouseover,help,nodead][help,nodead][@player] YOUR BANDAGE
+```
+
+<br>
+
+### First Aid — item template
+
+**Normal:** bandage yourself. **Shift:** Anti-Venom on yourself. **Ctrl:** poultice. **Alt:** tourniquet. Replace each example with the exact item name in your bags. Item cooldowns and use restrictions still apply.
+
+```text
+#showtooltip
+/use [mod:shift,@player] Anti-Venom; [mod:ctrl] Simple Poultice; [mod:alt] Woolen Tourniquet; [@player] Heavy Wool Bandage
+```
+
+<br>
+
+### Consumables — item template
+
+**Normal:** elixir. **Shift:** food. **Ctrl:** scroll. **Alt:** a second elixir. Replace each example with the exact item name in your bags. Each press selects one item.
+
+```text
+#showtooltip
+/use [mod:shift] Seasoned Wolf Kebab; [mod:ctrl] Scroll of Agility; [mod:alt] Weak Troll's Blood Elixir; Elixir of Minor Agility
 ```
 
 <br>
