@@ -1396,6 +1396,21 @@ While stealthed, try a hostile living mouseover first, then your current enemy. 
 
 <br>
 
+### Pick Pocket — auto-target
+
+Use while stealthed. Clears your target, selects a nearby enemy and attempts Pick Pocket. The second attempt uses the same target if it is still a living enemy. The macro leaves the acquired target selected.
+
+```text
+#showtooltip Pick Pocket
+/cleartarget
+/targetenemy [noharm] [dead]
+/cast [harm,nodead] Pick Pocket
+/targetenemy [noharm] [dead]
+/cast [harm,nodead] Pick Pocket
+```
+
+<br>
+
 ### Pick Pocket / stealth opener
 
 Use while stealthed and in range of a pickpocketable enemy. Attempts Pick Pocket before Cheap Shot. Replace **Cheap Shot** in the tooltip and cast line with **Garrote**, **Ambush**, or **Backstab** to use another attack. Weapon and position requirements still apply.
@@ -1406,7 +1421,7 @@ Use while stealthed and in range of a pickpocketable enemy. Attempts Pick Pocket
 /cast Cheap Shot
 ```
 
-Enable Auto Loot. The macro does not wait for looting to finish, so test it in-game; use the separate Pick Pocket button above if loot is missed. Do not add `/startattack` before the opener. [Player reports on opener and looting timing](https://eu.forums.blizzard.com/en/wow/t/pick-pocket-macro/91846).
+Enable Auto Loot. The macro does not wait for looting to finish, so test it in-game; use a standalone Pick Pocket button if loot is missed. Do not add `/startattack` before the opener. [Player reports on opener and looting timing](https://eu.forums.blizzard.com/en/wow/t/pick-pocket-macro/91846).
 
 <br>
 
@@ -1466,6 +1481,20 @@ While stealthed, target a hostile living mouseover, hostile living focus, or you
 ```text
 #showtooltip Sap
 /cast [stealth,@mouseover,harm,nodead][stealth,@focus,harm,nodead][stealth,harm,nodead] Sap
+```
+
+<br>
+
+### Sap — auto-target and clear
+
+Use while stealthed. Clears your current target, selects a nearby enemy, attempts Sap, then clears the selection even if Sap fails. This can select NPCs as well as players. Normal Sap restrictions apply.
+
+```text
+#showtooltip Sap
+/cleartarget
+/targetenemy
+/cast Sap
+/cleartarget
 ```
 
 <br>
