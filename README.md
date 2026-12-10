@@ -56,21 +56,21 @@ Open `/macro`, create a character-specific macro, select the question-mark icon 
 
 Conditions filter an action; they do not wait for it to become usable. Unit selectors choose whom it affects. These examples use standard [macro conditional syntax](https://us.forums.blizzard.com/en/wow/t/macros-essential-information/21139).
 
-| Syntax | Purpose |
-|---|---|
+| Syntax                                    | Purpose                                        |
+| ----------------------------------------- | ---------------------------------------------- |
 | `@mouseover`, `@focus`, `@player`, `@pet` | Select mouseover, focus, yourself or your pet. |
-| `help` / `harm` | Require an ally / enemy. |
-| `exists` | Require a unit. |
-| `dead` / `nodead` | Require a dead / living unit. |
-| `combat` / `nocombat` | Check your combat state. |
-| `mod:shift`, `mod:ctrl`, `mod:alt` | Check held modifier keys. |
-| `nomod` | No modifier held. |
-| `stance:1` / `form:3` | Check stance / form index. |
-| `stealth` / `nostealth` | Check stealth state. |
-| `pet` / `nopet` | Check pet presence. |
-| `channeling` / `nochanneling` | Check whether you are channeling. |
-| `worn:Bows` / `equipped:Bows` | Check equipped item type; synonymous keywords. |
-| `group:party` / `group:raid` | Check group type. |
+| `help` / `harm`                           | Require an ally / enemy.                       |
+| `exists`                                  | Require a unit.                                |
+| `dead` / `nodead`                         | Require a dead / living unit.                  |
+| `combat` / `nocombat`                     | Check your combat state.                       |
+| `mod:shift`, `mod:ctrl`, `mod:alt`        | Check held modifier keys.                      |
+| `nomod`                                   | No modifier held.                              |
+| `stance:1` / `form:3`                     | Check stance / form index.                     |
+| `stealth` / `nostealth`                   | Check stealth state.                           |
+| `pet` / `nopet`                           | Check pet presence.                            |
+| `channeling` / `nochanneling`             | Check whether you are channeling.              |
+| `worn:Bows` / `equipped:Bows`             | Check equipped item type; synonymous keywords. |
+| `group:party` / `group:raid`              | Check group type.                              |
 
 **Reading a line:** commas require all tests; adjacent brackets offer alternatives; a semicolon introduces another action; `[]` accepts normal targeting. A matching option that fails range or cooldown checks does not fall through.
 
@@ -82,12 +82,10 @@ Conditions filter an action; they do not wait for it to become usable. Unit sele
 
 **Equipment slots:** **13** first trinket, **14** second trinket, **16** main hand, **17** off hand. Equipping a trinket is not activating it; equipment restrictions and equip cooldowns still apply.
 
-
-
 ---
-<br>
-<br>
 
+<br>
+<br>
 
 <a id="communication-and-lua"></a>
 
@@ -106,8 +104,6 @@ This announces your **current target**, not your mouseover or focus. Press only 
 ```text
 /p Preparing crowd control on %t - please avoid damage.
 ```
-
-
 
 ---
 
@@ -336,8 +332,6 @@ Only learned forms; no automatic fallback if the selected form is unavailable.
 #showtooltip
 /cast [swimming] !Aquatic Form; [outdoors] !Travel Form; !Cat Form
 ```
-
-
 
 ---
 
@@ -667,7 +661,6 @@ Friendly mouseover → friendly target → self, without changing your selected 
 /cast [@mouseover,help,nodead][help,nodead][@player] Remove Lesser Curse
 ```
 
-
 ---
 
 <br>
@@ -839,8 +832,6 @@ Requires Divine Favor. If cooldown/GCD rules prevent the heal on the same press,
 /cast Divine Favor
 /cast [@mouseover,help,nodead][help,nodead][@player] Holy Light
 ```
-
-
 
 ---
 
@@ -1075,7 +1066,6 @@ Requires Penance. Friendly mouseover wins; otherwise heals a friendly target or 
 /cast [nochanneling,@mouseover,help,nodead][nochanneling,help,nodead][nochanneling,harm,nodead] Penance
 ```
 
-
 ---
 
 <br>
@@ -1267,7 +1257,6 @@ Control a hostile mouseover, otherwise your current enemy. Facing and range requ
 /cast [@mouseover,harm,nodead][harm,nodead] Gouge
 ```
 
-
 ---
 
 <br>
@@ -1382,8 +1371,6 @@ Requires the Restoration talent. Riptide provides healing over time, without an 
 #showtooltip Riptide
 /cast [@mouseover,help,nodead][help,nodead][@player] Riptide
 ```
-
-
 
 ---
 
@@ -1533,7 +1520,6 @@ Bane and utility Curse are separate choices; do not automatically alternate them
 /cast [@mouseover,harm,nodead][harm,nodead] Curse of the Elements
 ```
 
-
 ---
 
 <br>
@@ -1549,14 +1535,14 @@ Focus: preserving valid stances, deliberate stance setup and tank utility. Use n
 
 **Stance reference:** 1 = Battle, 2 = Defensive, 3 = Berserker. Vanguard changes Charge; it does not make every Battle Stance ability usable in Defensive Stance. The remaining stance requirements below are retained intentionally.
 
-| Ability | Usable stance(s) |
-|---|---|
-| Charge | Battle; also Defensive with Vanguard |
-| Overpower, Mocking Blow, Sweeping Strikes, Retaliation | Battle |
-| Disarm, Revenge, Taunt, Shield Block, Shield Wall | Defensive; shield abilities also require a shield |
-| Intercept, Berserker Rage, Whirlwind, Pummel | Berserker |
-| Hamstring, Execute | Battle or Berserker |
-| Rend, Thunder Clap, Shield Bash | Battle or Defensive; Shield Bash also requires a shield |
+| Ability                                                | Usable stance(s)                                        |
+| ------------------------------------------------------ | ------------------------------------------------------- |
+| Charge                                                 | Battle; also Defensive with Vanguard                    |
+| Overpower, Mocking Blow, Sweeping Strikes, Retaliation | Battle                                                  |
+| Disarm, Revenge, Taunt, Shield Block, Shield Wall      | Defensive; shield abilities also require a shield       |
+| Intercept, Berserker Rage, Whirlwind, Pummel           | Berserker                                               |
+| Hamstring, Execute                                     | Battle or Berserker                                     |
+| Rend, Thunder Clap, Shield Bash                        | Battle or Defensive; Shield Bash also requires a shield |
 
 Reviewed November 30, 2026 against [Forever Warrior ability guidance](https://www.icy-veins.com/wow-forever/arms-warrior-melee-dps-pve-rotation-cooldowns-abilities), [Hamstring](https://www.wowhead.com/forever/spell=1715/hamstring), [Rend](https://www.wowhead.com/forever/spell=772/rend) and the Blizzard changes above. Check your learned spell's tooltip after talent or game updates.
 
@@ -1606,6 +1592,32 @@ Starts melee auto-attacks even when the ability cannot fire yet. Choose a valid 
 #showtooltip Heroic Strike
 /startattack [harm,nodead]
 /cast Heroic Strike
+```
+
+<br>
+
+### Cleave / Shift Execute
+
+Hold Shift to attempt Execute on your current target before the macro selects an enemy. With no target or a dead target, it picks a nearby enemy, then starts auto-attacks and queues Cleave. Holding Shift still attempts to queue Cleave. The `!` keeps repeated presses from toggling off a queued Cleave.
+
+```text
+#showtooltip
+/cast [mod:shift] Execute
+/targetenemy [noexists][dead]
+/startattack
+/cast !Cleave
+```
+
+<br>
+
+### Heroic Strike / Shift Cleave
+
+Starts melee auto-attacks and queues Heroic Strike for your next swing. Hold Shift to queue Cleave instead.
+
+```text
+#showtooltip
+/startattack
+/cast [nomod:shift] Heroic Strike; Cleave
 ```
 
 <br>
@@ -1726,6 +1738,32 @@ Prepares the required stance, then attempts the ability. Press again after the s
 #showtooltip Revenge
 /cast [nostance:2] Defensive Stance
 /cast Revenge
+```
+
+<br>
+
+### One-button macro (Shield Slam / Shield Block / Revenge)
+
+Requires the Shield Slam talent and an equipped shield. Starts melee auto-attacks, switches to Defensive Stance if needed, then attempts Shield Block. Press again after switching if needed. The sequence starts with Shield Slam and advances to Revenge after Shield Slam succeeds. If it stalls while waiting for Revenge, pause for two seconds before pressing again to reset to Shield Slam.
+
+```text
+#showtooltip Shield Slam
+/startattack
+/cast [nostance:2] Defensive Stance
+/cast Shield Block
+/castsequence reset=2 Shield Slam, Revenge
+```
+
+<br>
+
+### One-button macro (Demoralizing Shout, Thunder Clap)
+
+Starts melee auto-attacks and casts Demoralizing Shout first. The sequence fits up to seven Thunder Claps into the shout's duration if you cast them as soon as they are ready. Use Battle or Defensive Stance for Thunder Clap. Hold Shift while pressing the macro or leave combat to reset the sequence to Demoralizing Shout.
+
+```text
+#showtooltip
+/startattack
+/castsequence reset=combat/shift Demoralizing Shout, Thunder Clap, Thunder Clap, Thunder Clap, Thunder Clap, Thunder Clap, Thunder Clap, Thunder Clap
 ```
 
 <br>
@@ -1858,6 +1896,17 @@ Requires a shield. Prepare it before an interrupt is needed. Pummel is the alter
 
 <br>
 
+### Shield Bash / Pummel
+
+Uses Shield Bash in Battle or Defensive Stance and Pummel in Berserker Stance. Equip a shield for Shield Bash and select the enemy you want to interrupt.
+
+```text
+#showtooltip
+/cast [stance:1/2] Shield Bash; Pummel
+```
+
+<br>
+
 ### Intimidating Shout
 
 Select the intended target first; the macro does not acquire a nearby enemy automatically.
@@ -1878,7 +1927,6 @@ In Defensive Stance, taunt a hostile mouseover or your current enemy.
 #showtooltip Taunt
 /cast [stance:2,@mouseover,harm,nodead][stance:2,harm,nodead] Taunt
 ```
-
 
 ---
 
@@ -2130,9 +2178,6 @@ A Basic Campfire supports three camp features, with one contribution per player.
 
 **Profession update:** Tanning Rack now requires Leatherworking 125, according to the [November 6 hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-6-2026).
 
-
-
-
 ---
 
 <br>
@@ -2154,7 +2199,6 @@ These sources document game behavior; they do not certify every macro here.
 
 <br>
 
-
 ### Additional macro reading
 
 - [Wowhead: Beginner's guide to writing macros in WoW Forever](https://www.wowhead.com/forever/guide/beginners-guide-to-writing-macros-in-wow-forever-34950)
@@ -2162,7 +2206,6 @@ These sources document game behavior; they do not certify every macro here.
 - [Wowpedia: Macro commands](https://wowpedia.fandom.com/wiki/Macro_commands)
 - [Macros: Essential Information — Blizzard forums](https://us.forums.blizzard.com/en/wow/t/macros-essential-information/21139) — community-authored, general WoW guidance, not a Forever-specific certification.
 - [Player-authored pet autocast examples on Blizzard forums](https://us.forums.blizzard.com/en/wow/t/macros-condensing-your-physical-keys/16422) — reference for `/petautocaston` and `/petautocastoff`; older examples are not a Forever compatibility guarantee.
-
 
 <br>
 
