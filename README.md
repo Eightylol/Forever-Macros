@@ -2,7 +2,7 @@
 
 Practical class, profession and utility macros for **World of Warcraft: Forever**. Choose macros that add useful targeting, modifiers or control; put ordinary single-action spells directly on your action bar.
 
-> 🧪 **Testing status:** Reviewed against the official class articles and development notes linked below. Not all macros here have been tested in-game. Spell availability depends on level, talents, race, pet and the installed build. Check each macro with your character before relying on it.
+> 🧪 **Testing status:** Documentation reviewed December 10, 2026 against Blizzard's hotfixes through December 9 and WoW Forever client data for build 1.60.1.71346. This review did not include live-game testing. Spell availability depends on level, talents, race and pet. Check each macro with your character before relying on it.
 
 <a id="contents"></a>
 
@@ -54,7 +54,7 @@ Open `/macro`, create a character-specific macro, select the question-mark icon 
 
 ### Conditions in square brackets
 
-Conditions filter an action; they do not wait for it to become usable. Unit selectors choose whom it affects. These examples use standard [macro conditional syntax](https://us.forums.blizzard.com/en/wow/t/macros-essential-information/21139).
+Conditions filter an action; they do not wait for it to become usable. Unit selectors choose whom it affects. `btn:2` matches a right-click on the action-bar button. A normal keybind uses the default branch unless a separate modifier matches. See [macro conditional syntax](https://us.forums.blizzard.com/en/wow/t/macros-essential-information/21139).
 
 | Syntax                                    | Purpose                                        |
 | ----------------------------------------- | ---------------------------------------------- |
@@ -136,7 +136,7 @@ Replace Dire Bear Form with Bear Form if that is what you know.
 
 ### Cat Form
 
-Repeated presses preserve the active form or attack instead of toggling it off.
+Enters Cat Form. From Cat Form, this can re-enter the form and spend Mana. Use a separate attack key for repeated combat presses.
 
 ```text
 #showtooltip Cat Form
@@ -158,7 +158,7 @@ Re-enter your current feral form to clear removable roots and slows. Acts only i
 
 ### Feral Charge — Bear / Cat
 
-Requires the talent. Use from Bear/Dire Bear or Cat Form: hostile living mouseover → current enemy, preserving your chosen form. Verify Bear is form 1 and Cat is form 3. The Cat version does not interrupt or immobilize; see [Blizzard's Druid changes](https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid). Use the Feral Charge name from your spellbook if your client labels the form variants separately.
+Requires the talent. Use from Bear/Dire Bear or Cat Form on a hostile living mouseover or your current enemy. Verify Bear is form 1 and Cat is form 3. Bear interrupts and immobilizes. Cat leaps behind the target and enters combat on a successful charge, so plan Prowl before the leap. Test both forms. If the wrong variant appears right after shifting, let the bar update and try the learned spellbook button. [Blizzard's Druid changes](https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid) and [November 9 and December 1 hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip Feral Charge
@@ -174,6 +174,17 @@ Taunts a hostile mouseover, then your current enemy, while in Bear Form.
 ```text
 #showtooltip Growl
 /cast [form:1,@mouseover,harm,nodead][form:1,harm,nodead] Growl
+```
+
+<br>
+
+### Lacerate
+
+Requires the Feral talent and Bear or Dire Bear Form. Apply or refresh Lacerate on a living hostile mouseover without changing your selected target, or use it on your current enemy. The December 7 hotfix increased the weapon damage per existing stack and reduced its threat multipliers. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
+
+```text
+#showtooltip Lacerate
+/cast [form:1,@mouseover,harm,nodead][form:1,harm,nodead] Lacerate
 ```
 
 <br>
@@ -213,7 +224,7 @@ Hostile mouseover → hostile focus → current enemy. Your selected target stay
 
 ### Innervate
 
-Friendly mouseover → friendly target → self, without changing your selected target.
+Friendly mouseover → friendly target → self, without changing your selected target. With the Dreamstate talent, casting Innervate on another player also returns Mana to you. [November 25 hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip Innervate
@@ -263,6 +274,18 @@ Friendly mouseover → friendly target → self, without changing your selected 
 ```text
 #showtooltip Regrowth
 /cast [@mouseover,help,nodead][help,nodead][@player] Regrowth
+```
+
+<br>
+
+### Wild Growth / Nature's Swiftness
+
+**Normal:** Cast Wild Growth on a friendly living mouseover, a friendly living target, or yourself. **Shift:** Prepare Nature's Swiftness and attempt Wild Growth. Learn both talents and check that Wild Growth is ready before spending Nature's Swiftness. Blizzard added this instant-cast interaction on November 10. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
+
+```text
+#showtooltip Wild Growth
+/cast [mod:shift] Nature's Swiftness
+/cast [@mouseover,help,nodead][help,nodead][@player] Wild Growth
 ```
 
 <br>
@@ -397,7 +420,7 @@ Only learned forms; no automatic fallback if the selected form is unavailable.
 
 ## 🏹 Hunter
 
-**WoW Forever changes:** Traps are placed at your own location. Use control and traps separately. Talent-dependent abilities such as Bestial Wrath and Scatter Shot require the appropriate build.
+**WoW Forever changes:** Traps work in combat, are placed at your feet and share a cooldown. Use control and traps separately. Talent-dependent abilities such as Bestial Wrath and Scatter Shot require the appropriate build. Summoned Hawks can keep attacking even when your controllable pet is Passive. Dismiss them separately before crowd control. [Blizzard development notes](https://us.forums.blizzard.com/en/wow/t/2360696/9) and [November 25 hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 Focus: Auto Shot, pet handling and crowd control. Put Bestial Wrath and Rapid Fire directly on your action bar. Use [shared pet positioning](#pet-positioning) to park or recall your pet. Place Freezing Trap at your feet on a separate action from Scatter Shot.
 
@@ -405,7 +428,7 @@ Focus: Auto Shot, pet handling and crowd control. Put Bestial Wrath and Rapid Fi
 
 ### Aimed Shot
 
-Starts Auto Shot without toggling it off on repeated presses. Requires a valid enemy and normal range/movement conditions.
+Starts Auto Shot without toggling it off on repeated presses. Since December 4, Strider Kick shares a cooldown with both Aimed Shot and Multi-Shot. The usual range and movement rules still apply. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip Aimed Shot
@@ -531,10 +554,11 @@ Remove your own Cheetah or Pack before taking hits, without casting another aspe
 
 ### Revive / Call / Mend Pet
 
-Shift forces Revive Pet when a dead/despawned pet is not exposed as a pet unit.
+Shift forces Revive Pet when a dead or despawned pet is unavailable as a pet unit. Repeated presses preserve an active channel. The December 8 hotfix increased Mend Pet healing by 25%. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip
+/stopmacro [channeling]
 /cast [mod:shift][@pet,dead] Revive Pet; [nopet] Call Pet; [@pet,exists,nodead] Mend Pet
 ```
 
@@ -590,7 +614,7 @@ Replace YOUR PET FOOD with an appropriate food from your bags. Verify Feed Pet e
 
 ### Melee choices
 
-Shift chooses Mongoose Bite; normal press chooses Raptor Strike. Does not bypass their requirements.
+**Normal:** Raptor Strike. **Shift:** Mongoose Bite after a dodge or an Expose Prey proc. [Forever Mongoose Bite spell data](https://talentsforever.com/hunter/abilities/mongoose-bite).
 
 ```text
 #showtooltip
@@ -700,11 +724,11 @@ Uses the strongest mana gem in your bags, starting with Ruby and working down to
 
 ### Teleport — Alliance
 
-**Normal:** Stormwind. **Shift:** Ironforge. **Ctrl:** Darnassus. Requires the corresponding learned spell and a Rune of Teleportation.
+**Normal:** Stormwind. **Shift:** Ironforge. **Ctrl:** Darnassus. **Alt:** Dalaran, learned at level 50 in Forever. Requires the corresponding learned spell and a Rune of Teleportation. [Forever teleport trainer list](https://wowforeverclasses.com/articles/mage-portals-teleports-wow-forever).
 
 ```text
 #showtooltip
-/cast [mod:ctrl] Teleport: Darnassus; [mod:shift] Teleport: Ironforge; Teleport: Stormwind
+/cast [mod:alt] Teleport: Dalaran; [mod:ctrl] Teleport: Darnassus; [mod:shift] Teleport: Ironforge; Teleport: Stormwind
 ```
 
 <br>
@@ -953,11 +977,11 @@ Requires the Holy talent. Cast on a living friendly focus, otherwise a living fr
 
 ### Holy Shock
 
-Heal a friendly mouseover or target; otherwise damage your enemy target. Requires its talent.
+Heal a friendly mouseover or target, damage your current living enemy, or heal yourself if neither is available. Requires its talent. The December 7 hotfix increased base healing by 20%. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip Holy Shock
-/cast [@mouseover,help,nodead][help,nodead][harm,nodead] Holy Shock
+/cast [@mouseover,help,nodead][help,nodead][harm,nodead][@player] Holy Shock
 ```
 
 <br>
@@ -975,7 +999,7 @@ Heal a friendly mouseover or target; otherwise damage your enemy target. Require
 
 ### Seal of Fury taunt setup
 
-First apply Seal of Fury with Shift. After the GCD, release Shift and judge the enemy. With a different seal active this does NOT taunt. No automatic buff detection.
+First apply Seal of Fury with Shift. After the GCD, release Shift and judge the enemy. This taunts only while Seal of Fury is active. The December 7 tuning changed damage and absorption, and the taunt still uses Judgement. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip
@@ -1003,26 +1027,15 @@ Requires Divine Favor. If cooldown/GCD rules prevent the heal on the same press,
 
 ## ✨ Priest
 
-**WoW Forever changes:** Binding Heal and Prayer of Mending require their talents. Shadow Word: Death is an enemy-targeted ability. See [official Priest changes](https://news.blizzard.com/en-us/article/24301514/world-of-warcraft-forever-class-deep-dives-priest-and-warrior).
+**WoW Forever changes:** Holy Binding replaced Binding Heal and works through Flash Heal. Prayer of Mending and Penance require their talents. Shadow Word: Death targets enemies. [Blizzard development notes](https://us.forums.blizzard.com/en/wow/t/2360696/9) and [Priest ability guide](https://www.wowhead.com/forever/guide/classes/priest/holy/healer-abilities).
 
 Focus: mouseover support, enemy utility and channel protection. The healing macros share a familiar target priority so you can use the spells you know.
 
 <br>
 
-### Binding Heal
-
-Friendly mouseover → friendly target → self, without changing your selected target.
-
-```text
-#showtooltip Binding Heal
-/cast [@mouseover,help,nodead][help,nodead][@player] Binding Heal
-```
-
-<br>
-
 ### Flash Heal
 
-Friendly mouseover → friendly target → self, without changing your selected target.
+Friendly mouseover → friendly target → self, without changing your selected target. With Holy Binding, healing another player also heals you for half as much.
 
 ```text
 #showtooltip Flash Heal
@@ -1033,11 +1046,11 @@ Friendly mouseover → friendly target → self, without changing your selected 
 
 ### Smite / Flash Heal — target-based
 
-Smite on a hostile target; otherwise Flash Heal using normal targeting and auto-self-cast settings. This compact version uses your selected target, not mouseover.
+Smite on a living enemy. Otherwise, heal your living friendly target or yourself. This version uses your selected target.
 
 ```text
 #showtooltip
-/cast [harm] Smite; Flash Heal
+/cast [harm,nodead] Smite; [help,nodead][@player] Flash Heal
 ```
 
 <br>
@@ -1165,7 +1178,7 @@ Repeated presses preserve the active form or attack instead of toggling it off.
 
 ### Shadow Word: Death
 
-Never target yourself. The backlash can hurt or kill you; it does not guarantee that you will break incoming crowd control.
+Targets an enemy. If the spell hits without killing it, the backlash deals 30% of your maximum health and can kill you. Breaking incoming crowd control depends on timing. [Blizzard development notes](https://us.forums.blizzard.com/en/wow/t/2360696/9).
 
 ```text
 #showtooltip Shadow Word: Death
@@ -1209,7 +1222,7 @@ Repeated presses preserve the active form or attack instead of toggling it off.
 
 ### Fear Ward
 
-Friendly mouseover → friendly target → self, without changing your selected target.
+Friendly mouseover → friendly target → self, without changing your selected target. Fear Ward preserves Shadowform after the November 9 fix. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip Fear Ward
@@ -1268,7 +1281,7 @@ Starts melee auto-attacks even when the ability cannot fire yet. Choose a valid 
 
 ### Sinister Strike / Shank — optional alternative
 
-**Normal:** Sinister Strike. **Shift:** Shank. Both require a living enemy and are disabled while stealthed to preserve your opener. Use this instead of the separate Sinister Strike macro if you prefer a shared key. Learn Shank and equip the required weapons; time it when you have room for its Energy return. This selects one ability per press, without automatically checking cooldowns or Energy.
+**Normal:** Sinister Strike. **Shift:** Shank. Both require a living enemy and are disabled while stealthed to preserve your opener. Learn Shank and equip an off-hand weapon. Time it when you have room for its Energy return. Preparation now correctly resets Shank after the December 3 fix. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip
@@ -1448,11 +1461,11 @@ Use this instead of the plain Sinister Strike macro if you have Riposte. Shift c
 
 ### Sap
 
-Hostile mouseover → hostile focus → current enemy. Your selected target stays unchanged.
+While stealthed, target a hostile living mouseover, hostile living focus, or your current enemy. Sap preserves Stealth in Forever. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip Sap
-/cast [@mouseover,harm,nodead][@focus,harm,nodead][harm,nodead] Sap
+/cast [stealth,@mouseover,harm,nodead][stealth,@focus,harm,nodead][stealth,harm,nodead] Sap
 ```
 
 <br>
@@ -1540,7 +1553,7 @@ Control a hostile mouseover, otherwise your current enemy. Facing and range requ
 
 **WoW Forever changes:** Call spells summon configured totem sets, while Totemic Recall removes active totems. See the [Shaman deep dive](https://news.blizzard.com/en-us/article/24302097/world-of-warcraft-forever-class-deep-dives-mage-and-shaman).
 
-Focus: totem-set selection, interrupts and mouseover healing. Put direct damage spells and Totemic Recall on normal buttons; recall removes your active totems.
+Focus: totem-set selection, totem movement, interrupts and mouseover healing.
 
 <br>
 
@@ -1551,6 +1564,17 @@ Focus: totem-set selection, interrupts and mouseover healing. Put direct damage 
 ```text
 #showtooltip
 /cast [mod:ctrl] Call of the Ancestors; [mod:shift] Call of the Spirits; Call of the Elements
+```
+
+<br>
+
+### Totemic Call / Totemic Recall
+
+**Normal:** Move your active totems to your feet with Totemic Call, called Totemic Projection in beta. **Shift:** Dismiss your totems and recover part of their Mana cost with Totemic Recall. [Forever Shaman spellbook](https://www.wowhead.com/forever/changes/spellbook/shaman/call-of-the-ancestors).
+
+```text
+#showtooltip
+/cast [mod:shift] Totemic Recall; Totemic Call
 ```
 
 <br>
@@ -1703,6 +1727,28 @@ Does not interrupt an existing channel when pressed again.
 
 <br>
 
+### Wrack
+
+Requires the Affliction talent. Apply Corruption, Siphon Life and Bane of Agony first. Wrack speeds up their ticks on the target while you channel. Repeated presses preserve the current channel. [November 10 rework](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
+
+```text
+#showtooltip Wrack
+/cast [nochanneling,harm,nodead] Wrack
+```
+
+<br>
+
+### Health Funnel
+
+Channels healing into your living demon at the cost of your own health. Repeated presses preserve your current channel. The December 8 hotfix increased Health Funnel healing by 25%. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
+
+```text
+#showtooltip Health Funnel
+/cast [nochanneling,@pet,exists,nodead] Health Funnel
+```
+
+<br>
+
 ### Fel Domination / summon
 
 Requires the talent and summoning resources. Replace Voidwalker with a learned demon if desired; another press may be necessary.
@@ -1761,10 +1807,11 @@ Create the stone separately; replace the placeholder with the actual usable Soul
 
 ### Seduction
 
-Requires a Succubus with Seduction. Do not order it to attack the target you intend to control.
+Requires a Succubus or Incubus with Seduction. Stops your auto-attacks and recalls the demon before attempting crowd control. Existing damage over time can still break it. [Forever pet spell reference](https://wowforevercompass.com/macros/warlock/).
 
 ```text
 #showtooltip Seduction
+/stopattack
 /petpassive
 /petfollow
 /cast [@mouseover,harm,nodead][@focus,harm,nodead][harm,nodead] Seduction
@@ -1834,7 +1881,7 @@ Starts melee auto-attacks against your current living enemy and attempts Victory
 
 ### Bloodthirst
 
-Starts melee auto-attacks even when the ability cannot fire yet. Choose a valid enemy first.
+Starts melee auto-attacks and attempts Bloodthirst against your current enemy. Bloodthirst itself grants movement speed in Forever. Use Victory Rush for the heal after a qualifying kill. [Blizzard's Warrior changes](https://news.blizzard.com/en-us/article/24301514/world-of-warcraft-forever-class-deep-dives-priest-and-warrior).
 
 ```text
 #showtooltip Bloodthirst
@@ -1980,7 +2027,7 @@ Prepares the required stance, then attempts the ability. Press again after the s
 
 ### Berserker Rage
 
-Prepares the required stance, then attempts the ability. Press again after the stance change if needed.
+Prepares Berserker Stance, then attempts the ability. Press again after the stance change if needed. The November 13 hotfix restored Berserker Rage's ability to remove Sap. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ```text
 #showtooltip Berserker Rage
@@ -2016,7 +2063,7 @@ Prepares the required stance, then attempts the ability. Press again after the s
 
 ### One-button macro (Shield Slam / Shield Block / Revenge)
 
-Requires the Shield Slam talent and an equipped shield. Starts melee auto-attacks, switches to Defensive Stance if needed, then attempts Shield Block. Press again after switching if needed. The sequence starts with Shield Slam and advances to Revenge after Shield Slam succeeds. If it stalls while waiting for Revenge, pause for two seconds before pressing again to reset to Shield Slam.
+Requires the Shield Slam talent and an equipped shield. Starts melee auto-attacks, switches to Defensive Stance if needed, then attempts Shield Block. Press again after switching if needed. The sequence starts with Shield Slam and advances to Revenge after Shield Slam succeeds. If it stalls while waiting for Revenge, pause for two seconds before pressing again to reset to Shield Slam. Keep direct buttons available if the sequence stalls or Shield Block uses Rage you need for another ability.
 
 ```text
 #showtooltip Shield Slam
@@ -2360,11 +2407,11 @@ Replace YOUR BANDAGE with one you can use. **Shift** forces self; otherwise mous
 
 ### First Aid — item template
 
-**Normal:** bandage yourself. **Shift:** Anti-Venom on yourself. **Ctrl:** poultice. **Alt:** tourniquet. Replace each example with the exact item name in your bags. Item cooldowns and use restrictions still apply.
+**Normal:** bandage yourself. **Shift:** use Anti-Venom on yourself. **Ctrl:** use a poultice for disease. **Alt:** use a tourniquet for bleeds. Poultices and tourniquets require you to be out of combat. Replace the examples with exact item names and check the effect level each item can remove. [Forever First Aid guide](https://wowforeverinfo.com/guides/first-aid/).
 
 ```text
 #showtooltip
-/use [mod:shift,@player] Anti-Venom; [mod:ctrl] Simple Poultice; [mod:alt] Woolen Tourniquet; [@player] Heavy Wool Bandage
+/use [mod:shift,@player] Anti-Venom; [mod:ctrl,nocombat,@player] Simple Poultice; [mod:alt,nocombat,@player] Woolen Tourniquet; [nomod,@player] Heavy Wool Bandage
 ```
 
 <br>
@@ -2375,7 +2422,7 @@ Replace YOUR BANDAGE with one you can use. **Shift** forces self; otherwise mous
 
 ```text
 #showtooltip
-/use [mod:shift] Seasoned Wolf Kebab; [mod:ctrl] Scroll of Agility; [mod:alt] Weak Troll's Blood Elixir; Elixir of Minor Agility
+/use [mod:shift] Seasoned Wolf Kabob; [mod:ctrl] Scroll of Agility; [mod:alt] Minor Troll's Blood Elixir; Elixir of Minor Agility
 ```
 
 <br>
@@ -2476,14 +2523,14 @@ A Basic Campfire supports three camp features, with one contribution per player.
 
 <br>
 
-### Campfire / rest
+### Campfire / rest — item template
 
-**Normal:** build your learned Basic Campfire. After placement finishes, **Shift:** sit beside it. Replace the fire name if you use a learned upgrade. This does not wait a minute or collect buffs automatically; finish any targeting step manually.
+**Normal:** use a Basic Campfire Kit from your bags and choose where to place it. After placement finishes, **Shift:** sit beside the fire. For an upgraded kit, replace the item name in both lines. Stay near the completed campfire for its benefits. [Blizzard camping guide](https://news.blizzard.com/en-us/article/24301516/gather-around-the-campfire-in-world-of-warcraft-forever).
 
 ```text
-#showtooltip Basic Campfire
+#showtooltip Basic Campfire Kit
 /stopmacro [combat]
-/cast [nomod:shift] Basic Campfire
+/use [nomod:shift] Basic Campfire Kit
 /stopmacro [nomod:shift]
 /sit
 ```
@@ -2494,7 +2541,7 @@ A Basic Campfire supports three camp features, with one contribution per player.
 
 **Macro reference:** [Forever player fishing example on Blizzard forums](https://us.forums.blizzard.com/en/wow/t/wow-forever-controller-alpha-feedback-leveling-dungeons-suggestions-macros/2388507) uses equipment sets and the `Fishing Pole` equipment condition. This is a player report, not official macro certification; the templates above still need in-game testing.
 
-**Profession update:** Tanning Rack now requires Leatherworking 125, according to the [November 6 hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-6-2026).
+**Camp hotfixes:** Tanning Rack requires Leatherworking 125. Journeyman Campfire Kit requires Cooking 90 to place. Fishing Rack supplies lures to the group, and Cozy Sleeping Bag requires you to dismount before sleeping. [Blizzard launch hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
 
 ---
 
@@ -2512,7 +2559,9 @@ These sources document game behavior; they do not certify every macro here.
 
 ### Live updates and profession guidance
 
-- [Forever hotfixes — latest dated entry November 6](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-6-2026): includes the Druid stealth-opener fix, Arcane Blast duration correction, Mage Study/Research correction and Tanning Rack requirement change.
+- [Blizzard Forever hotfix log through December 9](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026) covers launch fixes and the December class, item and pet updates.
+- [Client build history](https://theforeverera.com/en/builds/) tracks the spell and talent data for build 1.60.1.71346 and earlier builds.
+- [Talents Forever spellbook exports](https://talentsforever.com/) provide the English class spell names used in the compatibility check.
 - [Camping and profession camp features — October 21](https://news.blizzard.com/en-us/article/24301516/gather-around-the-campfire-in-world-of-warcraft-forever): camp setup, resting, feature limits and buff overlap.
 
 <br>
