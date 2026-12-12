@@ -2466,6 +2466,20 @@ For group leaders or assistants preparing a pull. This asks the group whether th
 
 <br>
 
+### Auctioneer targeting
+
+Put this macro on your action bar. Replace `Auctioneer Jaxon` with the name of the auctioneer you want to target.
+
+```text
+/tar Auctioneer Jaxon
+```
+
+In **Options → Keybindings**, bind **Interact with Target** to a separate key. WoW requires a separate input to open the Auction House. On my bank alt, I use **1** to target the auctioneer and **F** to interact. [WoW Forever keybinding guide](https://conquestcapped.com/guides/wow-forever/keybinds-ui/).
+
+**Alliance tip:** Stand by the mailbox outside the Stormwind Auction House. From a spot within range of Jaxon, press **1**, then **F** to open the Auction House. You can click the mailbox from the same spot. [Stormwind mailbox location](https://www.icy-veins.com/wow-forever/news/wow-forever-gives-its-capital-cities-some-much-needed-love/).
+
+<br>
+
 ### Follow focus
 
 Set a friendly player as focus first. Following does not avoid terrain or hazards and is not unattended travel.
