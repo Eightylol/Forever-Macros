@@ -440,24 +440,24 @@ Starts Auto Shot without toggling it off on repeated presses. Since December 4, 
 
 ### Arcane Shot
 
-Starts Auto Shot without toggling it off on repeated presses. Requires a valid enemy and normal range/movement conditions.
+**Normal:** start Auto Shot and use Arcane Shot. **Alt:** use Summon Hawk if you have the Beast Mastery talent. Both abilities share a cooldown. Repeated presses preserve Auto Shot.
 
 ```text
-#showtooltip Arcane Shot
-/cast !Auto Shot
-/cast [harm,nodead] Arcane Shot
+#showtooltip [mod:alt] Summon Hawk; Arcane Shot
+/cast [nomod:alt,harm,nodead] !Auto Shot
+/cast [mod:alt,harm,nodead] Summon Hawk; [harm,nodead] Arcane Shot
 ```
 
 <br>
 
-### Serpent Sting
+### Serpent / Viper / Scorpid Sting
 
-Starts Auto Shot without toggling it off on repeated presses. Requires a valid enemy and normal range/movement conditions.
+**Normal:** start Auto Shot and apply Serpent Sting. **Alt:** Viper Sting. **Ctrl:** Scorpid Sting. The modifier branches leave your current Auto Shot setting alone.
 
 ```text
-#showtooltip Serpent Sting
-/cast !Auto Shot
-/cast [harm,nodead] Serpent Sting
+#showtooltip [mod:alt] Viper Sting; [mod:ctrl] Scorpid Sting; Serpent Sting
+/cast [nomod:alt,nomod:ctrl,harm,nodead] !Auto Shot
+/cast [mod:alt,harm,nodead] Viper Sting; [mod:ctrl,harm,nodead] Scorpid Sting; [harm,nodead] Serpent Sting
 ```
 
 <br>
@@ -473,9 +473,20 @@ Starts Auto Shot without toggling it off on repeated presses. Requires a valid e
 
 <br>
 
+### Hunter's Mark — mouseover
+
+Marks a living hostile mouseover or your current enemy. Useful for marking before a pull while keeping your current target and leaving the pet in place.
+
+```text
+#showtooltip Hunter's Mark
+/cast [@mouseover,harm,nodead][harm,nodead] Hunter's Mark
+```
+
+<br>
+
 ### Hunter's Mark / pet attack
 
-Starts the pet immediately; use plain Hunter's Mark when marking before a pull.
+Starts the pet immediately. Use the mouseover version above for marking before a pull.
 
 ```text
 #showtooltip Hunter's Mark
@@ -502,7 +513,7 @@ Stops your cast and attacks, recalls your pet, then attempts Feign Death.
 
 ### Scatter Shot
 
-Pet recall and stopping attacks reduce accidental breaks; existing damage-over-time effects still matter.
+Stops your cast and attacks, recalls your pet, then attempts Scatter Shot on a hostile living mouseover or your current enemy. Existing damage over time can still break the effect.
 
 ```text
 #showtooltip Scatter Shot
@@ -510,7 +521,51 @@ Pet recall and stopping attacks reduce accidental breaks; existing damage-over-t
 /stopattack
 /petpassive
 /petfollow
-/cast [harm,nodead] Scatter Shot
+/cast [@mouseover,harm,nodead][harm,nodead] Scatter Shot
+```
+
+<br>
+
+### Tranquilizing Shot
+
+Removes an eligible effect from a hostile living mouseover, then focus, then your current enemy. Your selected target stays unchanged.
+
+```text
+#showtooltip Tranquilizing Shot
+/cast [@mouseover,harm,nodead][@focus,harm,nodead][harm,nodead] Tranquilizing Shot
+```
+
+<br>
+
+### Scare Beast
+
+Attempts to fear a hostile living mouseover or your current enemy. The selected unit must be an eligible beast. Choose your mouseover carefully when fighting mixed packs.
+
+```text
+#showtooltip Scare Beast
+/cast [@mouseover,harm,nodead][harm,nodead] Scare Beast
+```
+
+<br>
+
+### Flare — cursor placement
+
+Places Flare on the ground under your cursor to reveal hidden enemies. Aim before pressing the key to place it without a targeting click.
+
+```text
+#showtooltip Flare
+/cast [@cursor] Flare
+```
+
+<br>
+
+### Volley — cursor placement
+
+Starts channeling Volley at the ground under your cursor. Repeated presses preserve the current channel. Volley has a 30-second cooldown in Forever.
+
+```text
+#showtooltip Volley
+/cast [@cursor,nochanneling] Volley
 ```
 
 <br>
@@ -530,13 +585,13 @@ Stops your attacks and recalls your pet before placing the trap at your feet. Ex
 
 <br>
 
-### Aspects: Hawk / Cheetah / Monkey
+### Aspects: Hawk / Cheetah / Monkey / Pack
 
-**Normal:** Hawk. **Shift:** Cheetah. **Ctrl:** Monkey. Requires the chosen aspect; repeated presses preserve it.
+**Normal:** Hawk. **Shift:** Cheetah. **Ctrl:** Monkey. **Alt:** Pack. Learn the chosen aspect before using it. Repeated presses preserve it.
 
 ```text
 #showtooltip
-/cast [mod:ctrl] !Aspect of the Monkey; [mod:shift] !Aspect of the Cheetah; !Aspect of the Hawk
+/cast [mod:alt] !Aspect of the Pack; [mod:ctrl] !Aspect of the Monkey; [mod:shift] !Aspect of the Cheetah; !Aspect of the Hawk
 ```
 
 <br>
@@ -573,6 +628,18 @@ Normal press sends your pet to a hostile living mouseover, otherwise your curren
 /petattack [nomod:shift,@mouseover,harm,nodead][nomod:shift,harm,nodead]
 /petpassive [mod:shift]
 /petfollow [mod:shift]
+```
+
+<br>
+
+### Pet family ability — manual control
+
+Commands your active pet to use its listed family ability on your current living enemy. Teach the ability first and turn off autocast if you want to save it for this key. Use your client’s pet family and spell names. Bird of Prey is the current family name for owls.
+
+```text
+#showtooltip
+/stopmacro [noharm][dead][nopet]
+/cast [pet:Hyena] Tendon Rip; [pet:Spider] Web; [pet:Crocolisk] Dismember; [pet:Crab] Pinch; [pet:Bird of Prey] Mine!; [pet:Bat] Sonic Blast
 ```
 
 <br>
@@ -634,7 +701,7 @@ Replace YOUR PET FOOD with an appropriate food from your bags. Verify Feed Pet e
 
 **WoW Forever changes:** Arcane Blast requires its talent. Use deliberate downranking for utility rather than damage; see [Mage changes](https://news.blizzard.com/en-us/article/24302097/world-of-warcraft-forever-class-deep-dives-mage-and-shaman).
 
-Focus: interrupts, crowd control and preserving channels. Blizzard and Arcane Explosion can use their normal spell buttons.
+Focus: interrupts, crowd control, cursor placement and preserving channels.
 
 <br>
 
@@ -822,6 +889,17 @@ Hostile mouseover → hostile focus → current enemy. Your selected target stay
 ```text
 #showtooltip Polymorph
 /cast [@mouseover,harm,nodead][@focus,harm,nodead][harm,nodead] Polymorph
+```
+
+<br>
+
+### Blizzard — cursor placement
+
+Aim at the ground under your cursor and press to start channeling Blizzard there. The macro skips the targeting reticle. Range and line of sight still apply.
+
+```text
+#showtooltip Blizzard
+/cast [@cursor] Blizzard
 ```
 
 <br>
@@ -1029,7 +1107,7 @@ Requires Divine Favor. If cooldown/GCD rules prevent the heal on the same press,
 
 **WoW Forever changes:** Holy Binding replaced Binding Heal and works through Flash Heal. Prayer of Mending and Penance require their talents. Shadow Word: Death targets enemies. [Blizzard development notes](https://us.forums.blizzard.com/en/wow/t/2360696/9) and [Priest ability guide](https://www.wowhead.com/forever/guide/classes/priest/holy/healer-abilities).
 
-Focus: mouseover support, enemy utility and channel protection. The healing macros share a familiar target priority so you can use the spells you know.
+Focus: mouseover support, enemy utility and channel protection. The healing macros share a familiar target priority so you can use the spells you know. The Wand macro is in the Universal section.
 
 <br>
 
@@ -1205,17 +1283,6 @@ Hostile mouseover → hostile focus → current enemy. Your selected target stay
 ```text
 #showtooltip Silence
 /cast [@mouseover,harm,nodead][@focus,harm,nodead][harm,nodead] Silence
-```
-
-<br>
-
-### Wand
-
-Repeated presses preserve the active form or attack instead of toggling it off.
-
-```text
-#showtooltip Shoot
-/cast !Shoot
 ```
 
 <br>
@@ -1734,6 +1801,18 @@ Hostile mouseover → hostile focus → current enemy. Your selected target stay
 
 <br>
 
+### Corruption / pet attack
+
+Sends your demon to attack your current living enemy and attempts Corruption on the same target. Use this when you want to pull with your pet. The pet can attack even if Corruption fails.
+
+```text
+#showtooltip Corruption
+/petattack [harm,nodead]
+/cast [harm,nodead] Corruption
+```
+
+<br>
+
 ### Fear
 
 Hostile mouseover → hostile focus → current enemy. Your selected target stays unchanged.
@@ -1780,11 +1859,11 @@ Channels healing into your living demon at the cost of your own health. Repeated
 
 ### Fel Domination / summon
 
-Requires the talent and summoning resources. Replace Voidwalker with a learned demon if desired; another press may be necessary.
+Attempts Fel Domination in combat before summoning a Voidwalker. Out of combat, it summons normally and saves the cooldown. Remove the Fel Domination line if you lack the Demonology talent. To summon another learned demon, change both summon lines. Normal summoning requirements still apply.
 
 ```text
 #showtooltip Summon Voidwalker
-/cast Fel Domination
+/cast [combat] Fel Domination
 /cast Summon Voidwalker
 ```
 
@@ -1825,11 +1904,11 @@ Cast at a hostile mouseover without changing targets; otherwise use your current
 
 ### Soulstone — item template
 
-Create the stone separately; replace the placeholder with the actual usable Soulstone item name.
+Create the stone separately. Uses it on a living friendly mouseover, then a living friendly target, then yourself. Replace Major Soulstone with the exact item name in your bags.
 
 ```text
 #showtooltip
-/use [@mouseover,help,nodead][help,nodead][@player] YOUR SOULSTONE ITEM
+/use [@mouseover,help,nodead][help,nodead][@player] Major Soulstone
 ```
 
 <br>
@@ -1844,6 +1923,17 @@ Requires a Succubus or Incubus with Seduction. Stops your auto-attacks and recal
 /petpassive
 /petfollow
 /cast [@mouseover,harm,nodead][@focus,harm,nodead][harm,nodead] Seduction
+```
+
+<br>
+
+### Demon ability — shared key
+
+**Imp:** Fire Shield on your living friendly target or yourself. **Voidwalker:** Sacrifice, which consumes the demon for a shield. **Felhunter:** Spell Lock on your current enemy. **Succubus or Incubus:** Seduction on your current enemy. Use the dedicated Spell Lock or Seduction buttons for mouseover or focus targeting.
+
+```text
+#showtooltip
+/cast [pet:Imp,help,nodead][pet:Imp,@player] Fire Shield; [pet:Voidwalker] Sacrifice; [pet:Felhunter,harm,nodead] Spell Lock; [pet:Succubus/Incubus,harm,nodead] Seduction
 ```
 
 <br>
@@ -2302,6 +2392,17 @@ Requires the corresponding weapon skill, an equipped ranged weapon and ammunitio
 
 <br>
 
+### Wand
+
+Starts shooting with an equipped wand. Repeated presses keep Shoot active.
+
+```text
+#showtooltip Shoot
+/cast !Shoot
+```
+
+<br>
+
 ### Auto-attack — acquire an enemy
 
 Clears a dead or friendly target, selects a nearby enemy if needed, and starts melee auto-attacks. While stealthed, all three commands are skipped to preserve your opener.
@@ -2462,6 +2563,27 @@ For group leaders or assistants preparing a pull. This asks the group whether th
 
 ```text
 /readycheck
+```
+
+<br>
+
+### Camera zoom limit
+
+Sets the maximum zoom-out factor to 4.0. Press once, then scroll out to use the extra range. The effective limit can vary by client.
+
+```text
+/console cameraDistanceMaxZoomFactor 4.0
+```
+
+<br>
+
+### Dual spec toggle — untested
+
+Unlock Secondary Talents first. Use out of combat to switch between your primary and secondary talent groups. This uses Forever's specialization API and still needs in-game testing. If the swap fails, switch from the Talents window.
+
+```text
+/stopmacro [combat]
+/run local i=C_SpecializationInfo.GetActiveSpecGroup(); if i==1 or i==2 then C_SpecializationInfo.SetActiveSpecGroup(3-i) end
 ```
 
 <br>
