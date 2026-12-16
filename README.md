@@ -1075,6 +1075,17 @@ Heal a friendly mouseover or target, damage your current living enemy, or heal y
 
 <br>
 
+### Seal choice — group / solo
+
+Press in a party or raid to cast Seal of Fury. Press while solo to cast Seal of the Crusader. You can replace either spell name with any seal you have learned.
+
+```text
+#showtooltip
+/cast [group] Seal of Fury; Seal of the Crusader
+```
+
+<br>
+
 ### Seal of Fury taunt setup
 
 First apply Seal of Fury with Shift. After the GCD, release Shift and judge the enemy. This taunts only while Seal of Fury is active. The December 7 tuning changed damage and absorption, and the taunt still uses Judgement. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
