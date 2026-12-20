@@ -1086,6 +1086,19 @@ Press in a party or raid to cast Seal of Fury. Press while solo to cast Seal of 
 
 <br>
 
+### Seal of Fury / Shift Seal of Justice
+
+**Normal:** Seal of Fury. **Shift:** Seal of Justice.
+
+I typically use this when soloing harder content, such as dungeons with enemy healers or other spellcasters. Hammer of Justice has a one-minute cooldown without talents, so switching to Seal of Justice gives my melee attacks a chance to stun enemies for two seconds and interrupt their casts while Hammer of Justice is on cooldown. The stun is chance-based and requires a susceptible target.
+
+```text
+#showtooltip
+/cast [mod:shift] Seal of Justice; Seal of Fury
+```
+
+<br>
+
 ### Seal of Fury taunt setup
 
 First apply Seal of Fury with Shift. After the GCD, release Shift and judge the enemy. This taunts only while Seal of Fury is active. The December 7 tuning changed damage and absorption, and the taunt still uses Judgement. [Blizzard hotfixes](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026).
